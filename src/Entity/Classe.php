@@ -8,12 +8,16 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ClasseRepository::class)]
+#[ORM\Table(name: 't_classe')]
 class Classe
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
-    #[ORM\Column]
+    #[ORM\Column(name: 'id_classe')]
     private ?int $id = null;
+
+    #[ORM\Column(length: 50)]
+    private ?string $nom = null;
 
     /**
      * @var Collection<int, Eleve>
@@ -31,6 +35,18 @@ class Classe
         return $this->id;
     }
 
+    public function getNom(): ?string
+    {
+        return $this->nom;
+    }
+
+    public function setNom(string $nom): static
+    {
+        $this->nom = $nom;
+
+        return $this;
+    }
+
     /**
      * @return Collection<int, Eleve>
      */
@@ -39,22 +55,22 @@ class Classe
         return $this->eleves;
     }
 
-    public function addElefe(Eleve $elefe): static
+    public function addEleve(Eleve $eleve): static
     {
-        if (!$this->eleves->contains($elefe)) {
-            $this->eleves->add($elefe);
-            $elefe->setClasse($this);
+        if (!$this->eleves->contains($eleve)) {
+            $this->eleves->add($eleve);
+            $eleve->setClasse($this);
         }
 
         return $this;
     }
 
-    public function removeElefe(Eleve $elefe): static
+    public function removeEleve(Eleve $eleve): static
     {
-        if ($this->eleves->removeElement($elefe)) {
+        if ($this->eleves->removeElement($eleve)) {
             // set the owning side to null (unless already changed)
-            if ($elefe->getClasse() === $this) {
-                $elefe->setClasse(null);
+            if ($eleve->getClasse() === $this) {
+                $eleve->setClasse(null);
             }
         }
 
