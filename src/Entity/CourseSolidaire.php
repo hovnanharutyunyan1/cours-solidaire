@@ -7,11 +7,12 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: CourseSolidaireRepository::class)]
+#[ORM\Table(name: 't_course_solidaire')]
 class CourseSolidaire
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
-    #[ORM\Column]
+    #[ORM\Column(name: 'id_course_solidaire')]
     private ?int $id = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
@@ -26,8 +27,9 @@ class CourseSolidaire
     #[ORM\Column]
     private ?int $objectifTotal = null;
 
-    #[ORM\ManyToOne(inversedBy: 'coursesSolidaires')]
+    #[ORM\ManyToOne(inversedBy: 't_course_solidaire')]
     #[ORM\JoinColumn(nullable: false)]
+    #[ORM\Column(name: 'id_edition')]
     private ?Edition $edition = null;
 
     public function getId(): ?int

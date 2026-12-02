@@ -9,11 +9,12 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: EditionRepository::class)]
+#[ORM\Table(name: 't_edition')]
 class Edition
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
-    #[ORM\Column]
+    #[ORM\Column(name: 'id_edition')]
     private ?int $id = null;
 
     #[ORM\Column(type: Types::SMALLINT)]
@@ -22,7 +23,7 @@ class Edition
     /**
      * @var Collection<int, CourseSolidaire>
      */
-    #[ORM\OneToMany(targetEntity: CourseSolidaire::class, mappedBy: 'edition')]
+    #[ORM\OneToMany(targetEntity: CourseSolidaire::class, mappedBy: 't_edition')]
     private Collection $coursesSolidaires;
 
     public function __construct()
