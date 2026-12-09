@@ -28,8 +28,7 @@ class CourseSolidaire
     private ?int $objectifTotal = null;
 
     #[ORM\ManyToOne(inversedBy: 't_course_solidaire')]
-    #[ORM\JoinColumn(nullable: false)]
-    #[ORM\Column(name: 'id_edition')]
+    #[ORM\JoinColumn(name: 'id_edition', referencedColumnName: 'id_edition', nullable: false)]
     private ?Edition $edition = null;
 
     public function getId(): ?int
