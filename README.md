@@ -283,7 +283,7 @@ Le conteneur doit être démarré (`docker compose ps`).
 2. Onglet **Principal** :
 
    | Champ | Valeur |
-   |---|---|
+      |---|---|
    | Se connecter par | Hôte |
    | Hôte | `127.0.0.1` (pas `localhost`) |
    | Port | **`5433`** |

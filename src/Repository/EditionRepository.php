@@ -6,9 +6,6 @@ use App\Entity\Edition;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
-/**
- * @extends ServiceEntityRepository<Edition>
- */
 class EditionRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
@@ -17,7 +14,7 @@ class EditionRepository extends ServiceEntityRepository
     }
 
 //    /**
-//     * @return Edition[] Returns an array of Edition objects
+//     * @return EditionFixtures[] Returns an array of EditionFixtures objects
 //     */
 //    public function findByExampleField($value): array
 //    {
@@ -31,7 +28,7 @@ class EditionRepository extends ServiceEntityRepository
 //        ;
 //    }
 
-//    public function findOneBySomeField($value): ?Edition
+//    public function findOneBySomeField($value): ?EditionFixtures
 //    {
 //        return $this->createQueryBuilder('e')
 //            ->andWhere('e.exampleField = :val')

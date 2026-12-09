@@ -20,10 +20,7 @@ class Edition
     #[ORM\Column(type: Types::SMALLINT)]
     private ?int $annee = null;
 
-    /**
-     * @var Collection<int, CourseSolidaire>
-     */
-    #[ORM\OneToMany(targetEntity: CourseSolidaire::class, mappedBy: 't_edition')]
+    #[ORM\OneToMany(targetEntity: CourseSolidaire::class, mappedBy: 'edition')]
     private Collection $coursesSolidaires;
 
     public function __construct()
