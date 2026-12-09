@@ -13,7 +13,7 @@ services:
     ports:
       # 5433 côté poste pour ne pas entrer en conflit avec un PostgreSQL déjà installé.
       # 127.0.0.1 : la base n'est accessible que depuis ce poste, pas depuis le réseau.
-      - "127.0.0.1:5433:5432"
+      - "127.0.0.1:5434:5432"
     volumes:
       # Depuis PostgreSQL 18, le volume se monte sur /var/lib/postgresql (et non plus .../data)
       - database_data:/var/lib/postgresql
