@@ -48,9 +48,6 @@ class Edition
         return $this;
     }
 
-    /**
-     * @return Collection<int, CourseSolidaire>
-     */
     public function getCoursesSolidaires(): Collection
     {
         return $this->coursesSolidaires;
