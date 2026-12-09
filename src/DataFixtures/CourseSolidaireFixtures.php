@@ -15,7 +15,7 @@ class CourseSolidaireFixtures extends Fixture implements DependentFixtureInterfa
     {
         $faker = Factory::create('fr_FR');
 
-        for ($i = 0; $i < 500; $i++) {
+        for ($i = 0; $i < 50; $i++) {
             $editionIndex = $faker->numberBetween(0, 4);
             /** @var Edition $edition */
             $edition = $this->getReference(
